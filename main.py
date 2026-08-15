@@ -6,7 +6,7 @@ from src.PLAYER.player import Player
 from src.WORLD.voxel import Voxel
 import src.WORLD.textures as textures
 from src.WORLD.textures import blocks
-from src.WORLD.voxelmanager import VoxelManager
+from src.WORLD.voxelmanager import global_voxel_manager
 
 punch = Audio("assets/sounds/punch", autoplay=False)
 main_root = scene
