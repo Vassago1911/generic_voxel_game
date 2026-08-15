@@ -3,9 +3,9 @@ sys.dont_write_bytecode = True
 
 from ursina import Audio, Entity, Ursina, Vec2, Vec3, camera, scene, window, held_keys
 from src.PLAYER.player import Player
-from voxel import Voxel
-import textures
-from textures import blocks
+from src.WORLD.voxel import Voxel
+import src.WORLD.textures as textures
+from src.WORLD.textures import blocks
 
 punch = Audio("assets/sounds/punch", autoplay=False)
 main_root = scene
