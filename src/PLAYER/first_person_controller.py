@@ -11,6 +11,7 @@ class FirstPersonController(Entity):
             input_handler.bind('q','quit')
             input_handler.bind('escape','quit')
             input_handler.bind('left shift','sink')
+            input_handler.bind('v','wall vision')
 
         setup_keymap()
         self.cursor = Entity(parent=camera.ui, model='quad', color=color.pink, scale=.008, rotation_z=45)
@@ -107,14 +108,14 @@ class FirstPersonController(Entity):
     def input(self, key):
         if key == 'space':
             self.jump()
-            self.jump_input_cooldown_acc = 0.02
+            self.jump_input_cooldown_acc = 0.01
         if ( key == 'shift' ) and ( not self.grounded ):
-            self.user_drawdown = 0.5
+            self.user_drawdown = 0.7
         if key == 'shift up':
             self.user_drawdown = 0.0
 
     def jump(self):
-        if self.jump_input_cooldown_acc > 0.01: #not spam but basically as often as wanted
+        if self.jump_input_cooldown_acc > 0.001: #not spam but basically as often as wanted
             return
 
         self.grounded = False
@@ -149,9 +150,7 @@ class FirstPersonController(Entity):
         camera.world_parent = scene
 
 
-
-
-if __name__ == '__main__':
+def example_fps_use():
     # from ursina.prefabs.first_person_controller import FirstPersonController
     window.vsync = False
     app = Ursina()
@@ -196,3 +195,6 @@ if __name__ == '__main__':
 
     # player.add_script(NoclipMode())
     app.run()
+
+if __name__ == '__main__':
+    example_fps_use()

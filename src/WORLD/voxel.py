@@ -1,6 +1,7 @@
 from ursina import Button, scene, color, mouse, destroy
 from src.WORLD.textures import blocks
 import src.WORLD.textures as textures
+from src.WORLD.voxelmanager import global_voxel_manager
 
 class Voxel(Button):
     def __init__(self, position=(0, 0, 0), texture=None):
@@ -16,9 +17,11 @@ class Voxel(Button):
             model="assets/models/block",
             origin_y=0.5,
             texture=texture,
-            color=color.Color(c, c, c, 1.0),
-            scale=0.5,
+            color=color.Color(c, c, c, 0.7),
+            scale=0.49,
         )
+
+        global_voxel_manager.register_voxel(self)
 
     def input(self, key):
         if self.hovered:

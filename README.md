@@ -3,6 +3,7 @@
 A Generic Voxel Game using the Python Ursina game engine!
 
 ![](gvg.png)
+![](gvg2.png)
 
 ## Dependency
 
